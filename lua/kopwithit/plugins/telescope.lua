@@ -1,6 +1,5 @@
 return {
     'nvim-telescope/telescope.nvim',
-    tag = '0.1.8',
     dependencies = {
         'nvim-lua/plenary.nvim',
         { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
@@ -21,7 +20,7 @@ return {
         local mutli_ripgrep = require "kopwithit.telescope.multi-ripgrep"
         local builtin = require('telescope.builtin')
 
-        vim.keymap.set('n', '<leader>fd', builtin.find_files, {})
+        vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
         vim.keymap.set('n', '<leader>fg', mutli_ripgrep)
         vim.keymap.set('n', '<leader>fh', builtin.help_tags, {})
         vim.keymap.set('n', '<C-p>', builtin.git_files, {})
