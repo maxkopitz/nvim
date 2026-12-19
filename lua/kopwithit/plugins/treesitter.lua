@@ -1,86 +1,29 @@
 return {
     {
         "nvim-treesitter/nvim-treesitter",
-        build = ":TSUpdate",
+        branch = "main",
         lazy = false,
-        opts = {
-            ensure_installed = {
-                "bash",
-                "html",
-                "json",
-                "query",
-                "javascript",
-                "c",
-                "cpp",
-                "python",
-                "lua",
-                "rust",
-                "lua",
-                "markdown",
-                "markdown_inline",
-            },
-        },
-        -- init = function()
-        --         auto_install = false,
-        --         highlight = {
-        --             enable = true,
-        --             additional_vim_regex_highlighting = { "markdown" },
-        --         },
-        --         textobjects = {
-        --             move = {
-        --                 enable = true,
-        --                 set_jumps = true,
-        --
-        --                 goto_next_start = {
-        --                     ["]p"] = "@parameter.inner",
-        --                     ["]m"] = "@function.outer",
-        --                     ["]]"] = "@class.outer",
-        --                 },
-        --                 goto_next_end = {
-        --                     ["]M"] = "@function.outer",
-        --                     ["]["] = "@class.outer",
-        --                 },
-        --                 goto_previous_start = {
-        --                     ["[p"] = "@parameter.inner",
-        --                     ["[m"] = "@function.outer",
-        --                     ["[["] = "@class.outer",
-        --                 },
-        --                 goto_previous_end = {
-        --                     ["[M"] = "@function.outer",
-        --                     ["[]"] = "@class.outer",
-        --                 },
-        --             },
-        --
-        --             select = {
-        --                 enable = true,
-        --                 lookahead = true,
-        --
-        --                 keymaps = {
-        --                     ["af"] = "@function.outer",
-        --                     ["if"] = "@function.inner",
-        --
-        --                     ["ac"] = "@conditional.outer",
-        --                     ["ic"] = "@conditional.inner",
-        --
-        --                     ["aa"] = "@parameter.outer",
-        --                     ["ia"] = "@parameter.inner",
-        --
-        --                     ["av"] = "@variable.outer",
-        --                     ["iv"] = "@variable.inner",
-        --                 },
-        --             },
-        --
-        --             swap = {
-        --                 enable = true,
-        --                 swap_next = {
-        --                     ["<leader>a"] = "@paramter.inner",
-        --                 },
-        --                 swap_previous = {
-        --                     ["<leader>A"] = "@parameter.inner",
-        --                 },
-        --             },
-        --         },
-        --     }
-        -- end,
+        build = ":TSUpdate",
+        config = function()
+            require("nvim-treesitter").install({
+                -- existing
+                "bash", "c", "cpp", "html", "javascript", "json", "lua",
+                "markdown", "markdown_inline", "python", "query", "rust",
+                -- new, for dotfiles
+                "css",      -- waybar style.css, walker theme
+                "ini",      -- mako config
+                "toml",     -- .chezmoidata/colors.toml, alacritty
+                "hyprlang", -- hyprlock / hypridle / hyprpaper .conf
+                "gotmpl",   -- chezmoi {{ }} templates
+            })
+
+            vim.api.nvim_create_autocmd("FileType", {
+                callback = function(ev)
+                    if pcall(vim.treesitter.start, ev.buf) then
+                        vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    end
+                end,
+            })
+        end,
     },
 }
