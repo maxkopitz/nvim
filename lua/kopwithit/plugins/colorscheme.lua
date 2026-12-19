@@ -2,6 +2,6 @@ return {
    'rose-pine/neovim',
    name = 'rose-pine-main',
    config = function()
-     require('kopwithit.utils').ColorMyPencils()
+     vim.cmd.colorscheme('rose-pine-main')
   end,
 }
