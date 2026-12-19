@@ -2,15 +2,14 @@ require("kopwithit.remap")
 require("kopwithit.lazy")
 require("kopwithit.settings")
 
--- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- [[ Highlight on yank / put ]]
+-- See `:help vim.hl.hl_op()`
 local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
-vim.api.nvim_create_autocmd('TextYankPost', {
-  callback = function()
-    vim.highlight.on_yank()
-  end,
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = highlight_group,
-  pattern = '*',
+  callback = function()
+    vim.hl.hl_op()
+  end,
 })
 
 local autocmd = vim.api.nvim_create_autocmd
