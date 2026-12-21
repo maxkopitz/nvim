@@ -1,11 +1,28 @@
 return {
     {
-        'jdhao/better-escape.vim',
-        event = 'InsertEnter',
+        "max397574/better-escape.nvim",
+        event = "InsertEnter",
+        opts = {},
     },
     {
-        'windwp/nvim-autopairs',
+        "windwp/nvim-autopairs",
         event = "InsertEnter",
-        opts = {} -- this is equalent to setup({}) function
-    }
+        opts = {},
+    },
+    {
+        "folke/which-key.nvim",
+        event = "VeryLazy",
+        opts = {},
+    },
+    {
+        "lewis6991/gitsigns.nvim",
+        event = { "BufReadPre", "BufNewFile" },
+        opts = {},
+    },
+    {
+        "stevearc/oil.nvim",
+        lazy = false,
+        opts = { view_options = { show_hidden = true } },
+        keys = { { "<leader>pv", "<cmd>Oil<CR>", desc = "Open parent directory" } },
+    },
 }

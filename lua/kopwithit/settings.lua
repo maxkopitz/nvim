@@ -1,9 +1,9 @@
 vim.opt.nu = true
 vim.opt.relativenumber = true
-vim.opt.tabstop = 4 -- Insert 2 spaces for a tab
-vim.opt.softtabstop = 4 -- Insert 2 spaces for a tab
-vim.opt.shiftwidth = 4 -- Change a number of space characeters inseted for indentation
-vim.opt.expandtab = true -- Use spaces instead of tabs
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
 
 vim.opt.wrap = false
 
@@ -13,13 +13,22 @@ vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
-vim.opt.incsearch = true vim.opt.termguicolors = true
+vim.opt.incsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.termguicolors = true
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.cursorline = true
+vim.opt.inccommand = "split"
+vim.opt.winborder = "rounded"
+vim.opt.timeoutlen = 500
 
 vim.opt.scrolloff = 8 -- Always keep space when scrolling to bottom/top edge
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.opt.updatetime = 50
+vim.opt.updatetime = 250
 
 vim.g.mapleader = " "
 
@@ -29,5 +38,3 @@ vim.g.netrw_winsize = 25
 
 vim.opt.colorcolumn = "80"
 vim.opt.conceallevel = 0
-
-vim.g.neoformat_try_node_exe = 1

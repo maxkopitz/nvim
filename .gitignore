@@ -41,7 +41,7 @@ luac.out
 
 
 # Extra
-tags 
+tags
 .log
 .DS_Store
 **pack/

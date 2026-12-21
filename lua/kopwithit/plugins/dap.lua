@@ -1,5 +1,3 @@
-vim.api.nvim_create_augroup("DapGroup", { clear = true })
-
 local function navigate(args)
     local buffer = args.buf
 
@@ -57,6 +55,7 @@ return {
         config = function()
             local dap = require("dap")
             local dapui = require("dapui")
+            vim.api.nvim_create_augroup("DapGroup", { clear = true })
             local function layout(name)
                 return {
                     elements = {
@@ -144,7 +143,7 @@ return {
     {
         "jay-babu/mason-nvim-dap.nvim",
         dependencies = {
-            "williamboman/mason.nvim",
+            "mason-org/mason.nvim",
             "mfussenegger/nvim-dap",
             "neovim/nvim-lspconfig",
         },
